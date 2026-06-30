@@ -97,29 +97,50 @@ This project supports CPU execution by default. CUDA is optional and depends on 
 
 ## Running Experiments
 
-Run the centralized baseline:
+Run the centralized DermaMNIST baseline:
 
 ```bash
-python scripts/run_centralized.py --config configs/centralized_dermamnist.yaml
+python src/train_centralized.py --config configs/centralized_config.yaml
 ```
 
-Run federated learning with IID client data:
+The first run downloads DermaMNIST into the local `data/` directory. Training outputs are saved under `results/`.
+
+Expected output files:
+
+```text
+results/centralized_dermamnist_baseline/metrics.json
+results/centralized_dermamnist_baseline/history.csv
+results/checkpoints/centralized_dermamnist_baseline.pt
+```
+
+Inspect the saved metrics:
+
+```bash
+python -m json.tool results/centralized_dermamnist_baseline/metrics.json
+head results/centralized_dermamnist_baseline/history.csv
+```
+
+Federated learning experiments are planned for the next development stage:
 
 ```bash
 python scripts/run_federated.py --config configs/fedavg_iid.yaml
-```
-
-Run federated learning with non-IID client data:
-
-```bash
 python scripts/run_federated.py --config configs/fedavg_noniid.yaml
-```
-
-Run federated learning with noise-based privacy protection:
-
-```bash
 python scripts/run_federated.py --config configs/fedavg_dp_noise.yaml
 ```
+
+## Initial Baseline Result
+
+The centralized CNN baseline was evaluated on DermaMNIST. In an initial run, the model achieved:
+
+| Metric | Value |
+| --- | ---: |
+| Test accuracy | 0.7217 |
+| Test macro F1-score | 0.3630 |
+| Test multi-class AUC | 0.8991 |
+
+The gap between accuracy and macro F1-score suggests class imbalance effects. Therefore, FedSkin-Open reports class-aware metrics such as macro F1-score and confusion matrix in addition to accuracy.
+
+These results are preliminary and should not be interpreted as clinical validation.
 
 ## Evaluation
 
@@ -170,14 +191,22 @@ FedSkin-Open is designed for reproducible research and education. Important limi
 
 ## Roadmap
 
-- [ ] Implement centralized DermaMNIST baseline
+- [x] Implement centralized DermaMNIST baseline
 - [ ] Add IID and non-IID client partitioning
 - [ ] Implement FedAvg simulation
 - [ ] Add privacy noise mechanism
-- [ ] Save experiment metrics and plots
-- [ ] Add documentation for dataset and experiment design
+- [x] Save experiment metrics
+- [ ] Save experiment plots
+- [x] Add documentation for dataset and experiment design
 - [ ] Add tests for partitioning, aggregation, and metrics
 - [ ] Extend benchmark to HAM10000 or ISIC datasets
+
+## Author
+
+**Raana Tashakkori**  
+Software Engineer and AI for Healthcare Researcher  
+
+Research interests: federated learning, privacy-preserving machine learning, medical image analysis, and clinical informatics.
 
 ## Citation
 
