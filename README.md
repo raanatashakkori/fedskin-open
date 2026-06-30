@@ -76,7 +76,7 @@ fedskin-open/
 Clone the repository:
 
 ```bash
-git clone https://github.com/your-username/fedskin-open.git
+git clone https://github.com/raanatashakkori/fedskin-open.git
 cd fedskin-open
 ```
 
@@ -184,9 +184,9 @@ If you use this repository in your work, please cite the project and the origina
 ```bibtex
 @misc{fedskinopen2026,
   title = {FedSkin-Open: A Reproducible Federated Learning Benchmark for Privacy-Preserving Skin Lesion Classification},
-  author = {Your Name},
+  author = {Raana Tashakkori},
   year = {2026},
-  url = {https://github.com/your-username/fedskin-open}
+  url = {https://github.com/raanatashakkori/fedskin-open}
 }
 ```
 
