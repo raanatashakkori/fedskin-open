@@ -1,0 +1,77 @@
+# Federated Averaging with Gaussian noise added to client updates.
+# This is a simplified privacy experiment, not a complete formal DP guarantee.
+
+experiment:
+  name: fedavg_noise_dermamnist
+  task: federated
+  description: FedAvg with non-IID clients and Gaussian update noise.
+  seed: 42
+  device: cpu
+
+dataset:
+  name: dermamnist
+  source: medmnist
+  data_root: data
+  image_size: 28
+  channels: 3
+  num_classes: 7
+  download: true
+  normalize: true
+  validation_split: official
+  test_split: official
+
+model:
+  name: small_cnn
+  input_channels: 3
+  num_classes: 7
+  dropout: 0.25
+
+federated:
+  algorithm: fedavg
+  num_clients: 5
+  client_fraction: 1.0
+  rounds: 20
+  local_epochs: 1
+  aggregation: weighted_average
+  partitioning:
+    strategy: label_skew
+    shuffle: true
+    min_samples_per_client: 1
+    classes_per_client: 2
+    balance_client_sizes: true
+
+training:
+  batch_size: 64
+  num_workers: 0
+  learning_rate: 0.001
+  optimizer: adam
+  weight_decay: 0.0001
+  loss: cross_entropy
+
+privacy:
+  enabled: true
+  mechanism: gaussian_update_noise
+  clipping:
+    enabled: true
+    max_update_norm: 1.0
+  gaussian_noise:
+    noise_multiplier: 0.05
+    apply_to: client_updates
+  notes: This configuration is intended to study privacy-utility behavior, not to claim formal differential privacy.
+
+evaluation:
+  evaluate_every_round: true
+  metrics:
+    - accuracy
+    - macro_f1
+    - multiclass_auc
+    - confusion_matrix
+  average: macro
+
+outputs:
+  run_dir: results/fedavg_noise_dermamnist
+  metrics_dir: results/metrics
+  plots_dir: results/plots
+  checkpoints_dir: results/checkpoints
+  save_checkpoint: true
+  save_client_statistics: true

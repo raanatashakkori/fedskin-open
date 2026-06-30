@@ -93,6 +93,8 @@ Install dependencies:
 pip install -r requirements.txt
 ```
 
+This project supports CPU execution by default. CUDA is optional and depends on the user's hardware and PyTorch installation.
+
 ## Running Experiments
 
 Run the centralized baseline:

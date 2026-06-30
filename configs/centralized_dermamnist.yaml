@@ -1,0 +1,63 @@
+# Centralized DermaMNIST experiment.
+# Use this as the main centralized reference for comparison with FL runs.
+
+experiment:
+  name: centralized_dermamnist
+  task: centralized
+  description: Centralized training baseline using all DermaMNIST training data.
+  seed: 42
+  device: cpu
+
+dataset:
+  name: dermamnist
+  source: medmnist
+  data_root: data
+  image_size: 28
+  channels: 3
+  num_classes: 7
+  download: true
+  normalize: true
+  validation_split: official
+  test_split: official
+
+model:
+  name: small_cnn
+  input_channels: 3
+  num_classes: 7
+  dropout: 0.25
+
+training:
+  epochs: 20
+  batch_size: 128
+  num_workers: 0
+  learning_rate: 0.001
+  optimizer: adam
+  weight_decay: 0.0001
+  loss: cross_entropy
+  scheduler:
+    enabled: true
+    name: reduce_on_plateau
+    monitor: val_loss
+    factor: 0.5
+    patience: 3
+  early_stopping:
+    enabled: true
+    patience: 6
+    monitor: val_macro_f1
+    mode: max
+
+evaluation:
+  metrics:
+    - accuracy
+    - macro_f1
+    - multiclass_auc
+    - confusion_matrix
+  average: macro
+
+outputs:
+  run_dir: results/centralized_dermamnist
+  metrics_dir: results/metrics
+  plots_dir: results/plots
+  checkpoints_dir: results/checkpoints
+  save_checkpoint: true
+  save_predictions: true

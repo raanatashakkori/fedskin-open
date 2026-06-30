@@ -1,0 +1,57 @@
+# Centralized baseline configuration for FedSkin-Open.
+# This file is kept as a simple default config for local experiments.
+
+experiment:
+  name: centralized_dermamnist_baseline
+  task: centralized
+  description: Centralized CNN baseline on DermaMNIST.
+  seed: 42
+  device: cpu
+
+dataset:
+  name: dermamnist
+  source: medmnist
+  data_root: data
+  image_size: 28
+  channels: 3
+  num_classes: 7
+  download: true
+  normalize: true
+  validation_split: official
+  test_split: official
+
+model:
+  name: small_cnn
+  input_channels: 3
+  num_classes: 7
+  dropout: 0.25
+
+training:
+  epochs: 10
+  batch_size: 128
+  num_workers: 0
+  learning_rate: 0.001
+  optimizer: adam
+  weight_decay: 0.0001
+  loss: cross_entropy
+  early_stopping:
+    enabled: true
+    patience: 5
+    monitor: val_macro_f1
+    mode: max
+
+evaluation:
+  metrics:
+    - accuracy
+    - macro_f1
+    - multiclass_auc
+    - confusion_matrix
+  average: macro
+
+outputs:
+  run_dir: results/centralized_dermamnist_baseline
+  metrics_dir: results/metrics
+  plots_dir: results/plots
+  checkpoints_dir: results/checkpoints
+  save_checkpoint: true
+  save_predictions: true
